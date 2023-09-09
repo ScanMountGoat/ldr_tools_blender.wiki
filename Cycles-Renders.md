@@ -26,6 +26,12 @@ Ambient or environment lighting is set in the world tab. A dark gray RGB color w
 
 
 ## Render Settings
+The render tab controls the various settings for Cycles. Make sure to select "GPU Compute" under device if available. This will greatly speed up rendering. For weaker integrated graphics like on laptops, it may work better to leave this set to CPU. 
+
+It's also important to enable "Denoise" for the render. This will allow for clean renders with much fewer samples and greatly reduce rendering times. Users with an Nvidia GPU should select "Optix". Other machines should use "OpenImageDenoise" with passes set to "Albedo and Normal" for best results. This can also be enabled for the viewport. 
+
+The number of required render samples will depend on the lighting and material complexity of the scene. The sample renders all use between 256 and 512 samples since Optix denoising is very effective. Scenes with lots of complicated light paths like transparent windows or occluded interiors may need more samples. Very simple scenes may work well with even 64-128 samples.
+
 The output tab controls the resolution of the final render. It's important not to set this too high since increasing the resolution has a dramatic impact on render times. For creating high resolution renders, it can be helpful to set the resolution scale to a value like 50% or even 25% when testing. This makes test renders much faster when experimenting with camera or lighting changes. Set the resolution scale back to 100% for the final render. 
 
 ## Rendering
