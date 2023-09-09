@@ -1,7 +1,7 @@
 ldr_tools_blender is designed to take advantage of Blender's Cycles rendering engine to create photorealistic renders. This guide walks through how to set up and render a basic scene as well as useful tweaks for optimizing render quality.
 
 ## Importing the Model
-
+The addon supports models in LDraw formats like .ldr or .mpd. Users of Bricklink Studio will first need to export the model as .ldr under File > Export As > Export as LDraw. See the [README](https://github.com/ScanMountGoat/ldr_tools_blender#getting-started) for basic importing instructions.
 
 ## Camera
 
@@ -18,6 +18,12 @@ This is also a good time to adjust the plane to fill the render. Scale the plane
 Click the ground plane and add a new material in the materials tab. The default white color is a good starting choice. While it may be tempting to set the color to pure white (1.0, 1.0, 1.0), this is unrealistically reflective. A brightness value of 70-80% will match the brightness of paper or cloth. If the shadows are too dark, increase the environment lighting brightness in the world tab or increase the exposure under Render > Color Management. The backdrop also doesn't have to be white. Colors like black or red can create an intense image that may work well for certain scenes.
 
 ## Lighting
+There are a number of ways to light a model. A simple lighting setup used for the sample renders on this repository is a directional light and ambient light. Create a directional light using Shift+A > Light > Sun. Rotate the light in the object properties, using the rotate tool, or using the R key. The intensity can be adjusted in the light properties panel. The sample renders use an intensity between 2.0 and 4.0, but this can be adjusted depending on the scene. Increasing the sun lights angle in the light properties will make the lighting and shadows softer. 
+
+Ambient or environment lighting is set in the world tab. A dark gray RGB color will fill in the shadows and create a more realistic image. Using an HDRI environment map will create more interesting reflections but isn't strictly necessary for simple renders. Many HDRIs can be downloaded for free from online. The sample renders just use the basic RGB color option.
+
+## Depth of Field (DOF)
+
 
 ## Render Settings
 The output tab controls the resolution of the final render. It's important not to set this too high since increasing the resolution has a dramatic impact on render times. For creating high resolution renders, it can be helpful to set the resolution scale to a value like 50% or even 25% when testing. This makes test renders much faster when experimenting with camera or lighting changes. Set the resolution scale back to 100% for the final render. 
