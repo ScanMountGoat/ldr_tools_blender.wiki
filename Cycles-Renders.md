@@ -40,5 +40,7 @@ The output tab controls the resolution of the final render. It's important not t
 Rendering requires a camera to be active. Select the desired camera and press 0 on the numpad to set it as active. This can also be done by right clicking the camera in the scene and selecting "Set Active Camera". When ready to render, hit F12 to render the scene. 
 
 ## Color Management
+Color management is critical to map the extremely wide range of color and brightness values rendered by Cycles into colors that a computer monitor can actually display. Color management can be adjusted in the very bottom of the Render tab in the Color Management section. Leaving the view transform at its default value of "AgX" or "Filmic" depending on the Blender version will result in softer and more realistic falloff for highlights. This may result in the image looking "washed out" with very low contrast. The contrast can be adjusted by selecting one of the available looks. The exposure setting can be used to globally adjust the rendered brightness if the entire scene is too bright or too dark.
 
 ## Transparent Renders
+By default, Cycles will create opaque renders. For creating renders with a transparent background, enable the Transparent option in the Film section of the Render tab. When saving the render, use a format that supports transparency like PNG or TIFF.
