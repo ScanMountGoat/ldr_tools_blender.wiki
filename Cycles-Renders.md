@@ -1,14 +1,11 @@
-ldr_tools_blender is designed to take advantage of Blender's Cycles rendering engine to create photorealistic renders. This guide walks through how to set up and render a basic scene as well as useful tweaks for optimizing render quality.
+ldr_tools_blender is designed to take advantage of Blender's Cycles rendering engine to create photorealistic renders. This guide walks through how to set up and render a basic scene as well as useful tweaks for optimizing render quality. The steps in this guide are current as of Blender 3.6. Newer Blender versions will have similar features, but the UI and settings may be different.
 
 ## Importing the Model
 The addon supports models in LDraw formats like .ldr or .mpd. Users of Bricklink Studio will first need to export the model as .ldr under File > Export As > Export as LDraw. See the [README](https://github.com/ScanMountGoat/ldr_tools_blender#getting-started) for basic importing instructions.
 
-## Camera
-A camera is required for rendering. This is different from the camera used to render the viewport, which can be edited by clicking N and then editing settings in the View panel. Add a camera to the scene with Shift+A > Camera. There are a few different ways to adjust the camera position. With the camera selected, press Ctrl+Alt+Numpad 0 to frame the current view. The camera can also be transformed using the move and rotate tools, keyboard shortcuts, or editing the values directly in the Object Properties panel. Another helpful tip for adjusting the camera is to toggle quad view using View > Area > Toggle Quad View or Ctrl+Alt+Q. To look through a camera, select the camera and use Numpad0 or right click and select Set Active Camera.
-
-When working with models of varying scales, it's important to properly frame the model. This can be achieved by translating the camera to be closer or farther away from the scene or by using the focal length or field of view properties in the Camera panel. While it may be tempting to only adjust the focal length to act as a "zoom" slider, this can have unintended effects on the perspective. Smaller focal lengths will have more perspective distortion like a wide angle lens while longer focal lengths will have less distortion like a telephoto lens. Consider using a large focal length and placing the camera far away for more natural renders of large scenes.
-
 ## Creating a Backdrop
+![image](https://github.com/ScanMountGoat/ldr_tools_blender/assets/23301691/81ef07ea-99d0-41eb-b105-4dd1da6ea5a4)
+
 This step is optional but can help renders feel more believable. A curved backdrop model will catch shadows as well as add soft bounced lighting to the model, recreating the effect of a photography studio. 
 
 Start by adding a plane to the scene with Shift + A > Mesh > Plane. Select the plane and press tab to enter edit mode. Press 2 on the keyboard to enter edge selection mode or click the edge icon. Select and edge of the plane and extrude it twice using the extrude region tool or using the shortcut E+Z. Press tab to exit edit mode or use the mode drop down.
@@ -18,6 +15,13 @@ Add a subdivision surface modifier to the plane in the modifiers tab. This will 
 This is also a good time to adjust the plane to fill the render. Scale the plane or adjust its vertices or edges in edit mode until they extend past the edges of the rendered region. It's a good idea to make the backdrop model larger than necessary in case the camera needs to be adjusted later. Depending on the camera angle, it may also be helpful to rotate the backdrop to face the camera.
 
 Click the ground plane and add a new material in the materials tab. The default white color is a good starting choice. While it may be tempting to set the color to pure white (1.0, 1.0, 1.0), this is unrealistically reflective. A brightness value of 70-80% will match the brightness of paper or cloth. If the shadows are too dark, increase the environment lighting brightness in the world tab or increase the exposure under Render > Color Management. The backdrop also doesn't have to be white. Colors like black or red can create an intense image that may work well for certain scenes.
+
+## Camera
+![image](https://github.com/ScanMountGoat/ldr_tools_blender/assets/23301691/43a9c0b8-11dc-4a15-bdea-8bf44868d46e)
+
+A camera is required for rendering. This is different from the camera used to render the viewport, which can be edited by clicking N and then editing settings in the View panel. Add a camera to the scene with Shift+A > Camera. There are a few different ways to adjust the camera position. With the camera selected, press Ctrl+Alt+Numpad 0 to frame the current view. The camera can also be transformed using the move and rotate tools, keyboard shortcuts, or editing the values directly in the Object Properties panel. Another helpful tip for adjusting the camera is to toggle quad view using View > Area > Toggle Quad View or Ctrl+Alt+Q. To look through a camera, select the camera and use Numpad0 or right click and select Set Active Camera.
+
+When working with models of varying scales, it's important to properly frame the model. This can be achieved by translating the camera to be closer or farther away from the scene or by using the focal length or field of view properties in the Camera panel. While it may be tempting to only adjust the focal length to act as a "zoom" slider, this can have unintended effects on the perspective. Smaller focal lengths will have more perspective distortion like a wide angle lens while longer focal lengths will have less distortion like a telephoto lens. Consider using a large focal length and placing the camera far away for more natural renders of large scenes.
 
 ## Lighting
 There are a number of ways to light a model. A simple lighting setup used for the sample renders on this repository is a directional light and ambient light. Create a directional light using Shift+A > Light > Sun. Rotate the light in the object properties, using the rotate tool, or using the R key. The intensity can be adjusted in the light properties panel. The sample renders use an intensity between 2.0 and 4.0, but this can be adjusted depending on the scene. Increasing the sun lights angle in the light properties will make the lighting and shadows softer. 
