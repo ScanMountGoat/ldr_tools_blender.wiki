@@ -45,6 +45,8 @@ The number of required render samples will depend on the lighting and material c
 The output tab controls the resolution of the final render. It's important not to set this too high since increasing the resolution has a dramatic impact on render times. For creating high resolution renders, it can be helpful to set the resolution scale to a value like 50% or even 25% when testing. This makes test renders much faster when experimenting with camera or lighting changes. Set the resolution scale back to 100% for the final render. 
 
 ## Rendering
+![image](https://github.com/ScanMountGoat/ldr_tools_blender/assets/23301691/1ef48771-ef9c-4cf9-be42-25e4bad95962)
+
 Rendering requires a camera to be active. Select the desired camera and press 0 on the numpad to set it as active. This can also be done by right clicking the camera in the scene and selecting "Set Active Camera". When ready to render, hit F12 to render the scene. 
 
 ## Color Management
