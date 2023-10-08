@@ -31,7 +31,7 @@ There are a number of ways to light a model. A simple lighting setup used for th
 Ambient or environment lighting is set in the world tab or by selecting World in the shader editor. A dark gray RGB color will fill in the shadows and create a more realistic image. Using an HDRI environment map will create more interesting reflections but isn't strictly necessary for simple renders. Many HDRIs can be downloaded for free from online. The sample renders just use the basic RGB color option.
 
 ## Depth of Field (DOF)
-![image](https://github.com/ScanMountGoat/ldr_tools_blender/assets/23301691/89e94d06-a516-4a54-8cae-9f994efb38c7)
+![image](https://github.com/ScanMountGoat/ldr_tools_blender/assets/23301691/02bf2b39-0212-453a-b156-72ff1e6c9331)
 
 Depth of field can add increased realism to a render by simulating the out of focus regions from a camera lens. Select the scene camera and enable Depth of Field in the Camera tab. Render the scene or set the camera as active and switch the viewport to rendered view to see the effect. For most scenes, it may look like nothing has changed. The key value to edit is the F-Stop, which controls how much of the scene is in focus. The default F-Stop value will keep most of the scene in focus. For the current scale used for LDraw models, try values between 0.0 and 1.0. This will create a noticeable blurring effect. Set the focus object to the desired point of focus in the scene by selecting the object from the drop down or using the eye dropper. The focus can also be adjusted manually for more precise control like focusing on a precise corner of a part.
 
