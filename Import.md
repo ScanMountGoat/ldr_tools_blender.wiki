@@ -18,3 +18,7 @@ This controls the scale applied non-destructively to the scene on import. A scal
 
 ## Additional Library Paths
 It can sometimes be useful to add additional search paths such as when using custom parts. Any parts or submodels that can't be resolved in the LDraw library path will be searched in each of the additional paths in order.
+
+Importing LDraw .ldr files exported from Studio with custom parts requires adding the custom parts path. Replace `USERNAME` with your account username. Studio's .io files already contain copies of any used custom parts and do not require adding any additional paths.  
+windows: `C:\Users\USERNAME\AppData\Local\Stud.io\CustomParts\parts`  
+macos: `/Users/USERNAME/.local/share/Stud.io/CustomParts`  
